@@ -40,7 +40,12 @@
     {
       "id": "p001",
       "texto": "Em que ano nasceu o Projeto ACBr?",
-      "alternativas": ["1998", "2004", "2010", "2014"],
+      "alternativas": [
+        "1998",
+        "2004",
+        "2010",
+        "2014"
+      ],
       "correta": 1,
       "ativa": true
     },
@@ -59,7 +64,12 @@
     {
       "id": "p003",
       "texto": "Sob qual licença os fontes do ACBr são distribuídos?",
-      "alternativas": ["MIT", "LGPL", "Apache 2.0", "Proprietária, com código fechado"],
+      "alternativas": [
+        "MIT",
+        "LGPL",
+        "Apache 2.0",
+        "Proprietária, com código fechado"
+      ],
       "correta": 1,
       "ativa": true
     },
@@ -90,7 +100,12 @@
     {
       "id": "p006",
       "texto": "Qual destas NÃO é uma biblioteca da ACBrLib?",
-      "alternativas": ["ACBrLibNFe", "ACBrLibPosPrinter", "ACBrLibBoleto", "ACBrLibFolhaPonto"],
+      "alternativas": [
+        "ACBrLibNFe",
+        "ACBrLibPosPrinter",
+        "ACBrLibBoleto",
+        "ACBrLibFolhaPonto"
+      ],
       "correta": 3,
       "ativa": true
     },
@@ -109,7 +124,12 @@
     {
       "id": "p008",
       "texto": "Quantos usuários cadastrados o fórum do ACBr já reúne?",
-      "alternativas": ["Mais de 5 mil", "Mais de 20 mil", "Mais de 75 mil", "Mais de 500 mil"],
+      "alternativas": [
+        "Mais de 5 mil",
+        "Mais de 20 mil",
+        "Mais de 75 mil",
+        "Mais de 500 mil"
+      ],
       "correta": 2,
       "ativa": true
     }
