@@ -6,7 +6,7 @@
   "voltarInicioSeg": 30,
   "inatividadeSeg": 90,
   "coletaDados": {
-    "ativo": false,
+    "ativo": true,
     "campos": {
       "nome": "obrigatorio",
       "celular": "obrigatorio",
