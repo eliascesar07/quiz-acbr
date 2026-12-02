@@ -41,6 +41,9 @@ button, input, select, textarea { font: inherit; }
 .tela.centro { justify-content: center; }
 @keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
 
+.logo { display: block; width: 132px; height: auto; margin: 0 0 32px; }
+.logo.pequeno { width: 72px; margin-bottom: 20px; }
+
 .selo {
   display: inline-flex; align-self: flex-start; align-items: center;
   background: var(--amber-500); color: var(--indigo-800);

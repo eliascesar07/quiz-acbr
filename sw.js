@@ -1,5 +1,5 @@
 // Guarda o quiz no tablet para continuar funcionando se a internet cair.
-const CACHE = 'quiz-acbr-v1';
+const CACHE = 'quiz-acbr-v2';
 const BASE = [
   './',
   'index.html',
@@ -10,6 +10,7 @@ const BASE = [
   'assets/quiz.js',
   'assets/icone-192.png',
   'assets/icone-512.png',
+  'assets/acbr-branco.svg',
 ];
 
 self.addEventListener('install', (e) => {
