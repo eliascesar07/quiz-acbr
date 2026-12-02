@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Quiz ACBr</title>
+<link rel="icon" href="assets/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=League+Spartan:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<div class="faixa-marca"></div>
+<main class="admin">
+  <h1>Admin do Quiz ACBr</h1>
+  <p class="dica">As alterações são gravadas no arquivo <code>config.json</code> do repositório. O GitHub Pages publica em 1 a 2 minutos; nos tablets, basta recarregar o quiz.</p>
+
+  <section class="cartao" id="sec-acesso">
+    <h2>Acesso ao GitHub</h2>
+    <div class="linha">
+      <div><label for="gh-dono">Conta</label><input id="gh-dono" type="text"></div>
+      <div><label for="gh-repo">Repositório</label><input id="gh-repo" type="text"></div>
+      <div><label for="gh-branch">Branch</label><input id="gh-branch" type="text" value="main"></div>
+    </div>
+    <label for="gh-token">Token do GitHub</label>
+    <input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_...">
+    <p class="dica">Crie em <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens</a>: acesso só a este repositório, permissão <b>Contents: Read and write</b>. O token fica só neste navegador.</p>
+    <label class="marca"><input type="checkbox" id="gh-lembrar"> Lembrar o token neste navegador</label>
+    <div class="acoes">
+      <button class="primario" id="bt-carregar" type="button">Carregar configuração</button>
+      <button id="bt-esquecer" type="button">Esquecer token</button>
+    </div>
+  </section>
+
+  <div id="editor" hidden>
+    <section class="cartao">
+      <h2>Geral</h2>
+      <label for="c-titulo">Título da tela inicial</label>
+      <input id="c-titulo" type="text" maxlength="120">
+      <label for="c-texto">Texto da tela inicial</label>
+      <textarea id="c-texto" maxlength="400"></textarea>
+      <div class="linha">
+        <div><label for="c-por-rodada">Perguntas por rodada</label><input id="c-por-rodada" type="number" min="1" max="50"></div>
+        <div><label for="c-volta">Voltar ao início após o resultado (s)</label><input id="c-volta" type="number" min="0" max="600"></div>
+        <div><label for="c-inatividade">Sem toque no meio da rodada, voltar ao início após (s)</label><input id="c-inatividade" type="number" min="0" max="900"></div>
+      </div>
+      <label class="marca"><input type="checkbox" id="c-mostrar"> Mostrar a resposta certa depois de cada pergunta</label>
+      <p class="dica">Com 0 segundos, o tablet não volta sozinho.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Dados do participante</h2>
+      <label class="marca"><input type="checkbox" id="c-coleta"> Pedir dados antes do quiz</label>
+      <div class="linha" id="c-campos"></div>
+      <label for="c-consentimento">Texto da autorização (LGPD)</label>
+      <textarea id="c-consentimento" maxlength="500"></textarea>
+      <p class="dica">Os dados ficam só no tablet onde a pessoa jogou. Para exportar: 5 toques rápidos no canto superior esquerdo do quiz → PIN → Baixar ou Compartilhar CSV.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>PIN da área da equipe</h2>
+      <label for="c-pin">Novo PIN (4 a 8 números; deixe vazio para manter o atual)</label>
+      <input id="c-pin" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
+      <p class="dica">O PIN padrão de um projeto novo é 1234. Troque antes do evento.</p>
+    </section>
+
+    <section class="cartao">
+      <h2>Prêmios por acerto</h2>
+      <p class="dica">Cada faixa vale <b>a partir</b> do percentual informado até a próxima faixa. É obrigatório ter uma faixa em 0%.</p>
+      <div id="c-premios"></div>
+      <div class="acoes"><button id="bt-add-premio" type="button">+ Faixa</button></div>
+    </section>
+
+    <section class="cartao">
+      <h2>Perguntas <span class="contador" id="c-contador"></span></h2>
+      <div class="linha">
+        <div><label for="c-busca">Buscar</label><input id="c-busca" type="text" placeholder="texto da pergunta ou alternativa"></div>
+      </div>
+      <div class="acoes">
+        <button id="bt-add-pergunta" type="button">+ Pergunta</button>
+        <button id="bt-exportar" type="button">Baixar config.json</button>
+        <button id="bt-importar" type="button">Importar config.json</button>
+        <input id="arq-importar" type="file" accept=".json,application/json" hidden>
+      </div>
+      <div id="c-perguntas" style="margin-top:14px"></div>
+    </section>
+  </div>
+
+  <div class="status">
+    <span id="status">Informe o token e carregue a configuração.</span>
+    <button class="primario" id="bt-salvar" type="button" disabled>Salvar no GitHub</button>
+  </div>
+</main>
+<script src="assets/comum.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "titulo": "Quanto você conhece do ACBr?",
+  "texto": "Responda algumas perguntas sobre o ACBr. No fim, veja seu resultado e o seu prêmio.",
+  "perguntasPorRodada": 8,
+  "mostrarResposta": false,
+  "voltarInicioSeg": 30,
+  "inatividadeSeg": 90,
+  "coletaDados": {
+    "ativo": false,
+    "campos": {
+      "nome": "obrigatorio",
+      "celular": "obrigatorio",
+      "email": "opcional",
+      "cnpj": "opcional"
+    },
+    "consentimento": "Autorizo o Projeto ACBr a usar estes dados para contato sobre produtos, serviços e eventos."
+  },
+  "pinHash": "fee17111b15d074b442a339baa5f5d6d26bd01c8956dd9d702dfbf7db3a54c32",
+  "premios": [
+    {
+      "de": 85,
+      "titulo": "Veterano do fórum",
+      "premio": "Prêmio da faixa mais alta",
+      "mensagem": "Você não só usa: você conhece a casa por dentro."
+    },
+    {
+      "de": 50,
+      "titulo": "Já leu os fontes",
+      "premio": "Prêmio da faixa do meio",
+      "mensagem": "Você conhece o essencial e usa no dia a dia."
+    },
+    {
+      "de": 0,
+      "titulo": "Bem-vindo",
+      "premio": "Prêmio de participação",
+      "mensagem": "Ninguém pega tudo de primeira. A resposta costuma estar no fórum."
+    }
+  ],
+  "perguntas": [
+    {
+      "id": "p001",
+      "texto": "Em que ano nasceu o Projeto ACBr?",
+      "alternativas": ["1998", "2004", "2010", "2014"],
+      "correta": 1,
+      "ativa": true
+    },
+    {
+      "id": "p002",
+      "texto": "Qual foi o problema que deu origem ao projeto?",
+      "alternativas": [
+        "Fazer o software conversar com o hardware da automação comercial",
+        "Emitir nota fiscal eletrônica",
+        "Integrar meios de pagamento",
+        "Criar um ERP gratuito"
+      ],
+      "correta": 0,
+      "ativa": true
+    },
+    {
+      "id": "p003",
+      "texto": "Sob qual licença os fontes do ACBr são distribuídos?",
+      "alternativas": ["MIT", "LGPL", "Apache 2.0", "Proprietária, com código fechado"],
+      "correta": 1,
+      "ativa": true
+    },
+    {
+      "id": "p004",
+      "texto": "Em que linguagem os componentes ACBr são escritos?",
+      "alternativas": [
+        "C#, para Visual Studio",
+        "Java, para Eclipse",
+        "Object Pascal, para Delphi e Lazarus/FPC",
+        "Python"
+      ],
+      "correta": 2,
+      "ativa": true
+    },
+    {
+      "id": "p005",
+      "texto": "Para que serve o ACBrMonitorPLUS?",
+      "alternativas": [
+        "Permite que qualquer linguagem use os componentes ACBr, trocando comandos por arquivo texto ou socket TCP/IP",
+        "É a IDE oficial para desenvolver com os componentes",
+        "É o instalador que compila os fontes",
+        "É o painel de acompanhamento de vendas do TEF"
+      ],
+      "correta": 0,
+      "ativa": true
+    },
+    {
+      "id": "p006",
+      "texto": "Qual destas NÃO é uma biblioteca da ACBrLib?",
+      "alternativas": ["ACBrLibNFe", "ACBrLibPosPrinter", "ACBrLibBoleto", "ACBrLibFolhaPonto"],
+      "correta": 3,
+      "ativa": true
+    },
+    {
+      "id": "p007",
+      "texto": "Qual é o lema histórico da comunidade ACBr?",
+      "alternativas": [
+        "“Compile primeiro, pergunte depois”",
+        "“Use a força. Leia os fontes.”",
+        "“Quem lê o manual não abre chamado”",
+        "“O log responde tudo”"
+      ],
+      "correta": 1,
+      "ativa": true
+    },
+    {
+      "id": "p008",
+      "texto": "Quantos usuários cadastrados o fórum do ACBr já reúne?",
+      "alternativas": ["Mais de 5 mil", "Mais de 20 mil", "Mais de 75 mil", "Mais de 500 mil"],
+      "correta": 2,
+      "ativa": true
+    }
+  ]
+}
