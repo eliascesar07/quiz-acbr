@@ -1,5 +1,5 @@
 // Guarda o quiz no tablet para continuar funcionando se a internet cair.
-const CACHE = 'quiz-acbr-v2';
+const CACHE = 'quiz-acbr-v3';
 const BASE = [
   './',
   'index.html',

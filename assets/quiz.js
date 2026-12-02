@@ -40,7 +40,7 @@
     $('inicio-titulo').textContent = cfg.titulo || '';
     $('inicio-texto').textContent = cfg.texto || '';
     const n = qtdPorRodada();
-    $('inicio-apoio').textContent = `${n} ${n === 1 ? 'pergunta' : 'perguntas'} sorteadas. No fim, seu resultado e o seu prêmio.`;
+    $('inicio-apoio').textContent = `${n} ${n === 1 ? 'pergunta sorteada' : 'perguntas sorteadas'} · toque para começar`;
     mostrar('tela-inicio');
   }
 
@@ -251,7 +251,9 @@
     });
     try { gravarParticipacoes(lista); } catch (e) { console.error('falha ao gravar participação', e); }
 
-    $('resultado-meta').textContent = `${rodada.acertos} de ${total} certas · ${pct}%`;
+    $('resultado-acertos').textContent = rodada.acertos;
+    $('resultado-total').textContent = '/' + total;
+    $('resultado-meta').textContent = `${pct}% de acerto`;
     $('resultado-titulo').textContent = faixa.titulo || 'Obrigado por participar!';
     $('resultado-premio').textContent = faixa.premio || '';
     $('resultado-premio-caixa').style.display = faixa.premio ? '' : 'none';
