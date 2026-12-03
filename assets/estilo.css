@@ -122,8 +122,21 @@ button, input, select, textarea { font: inherit; }
 .resposta.escolhida .letra { background: var(--amber-500); border-color: var(--amber-500); color: var(--indigo-800); }
 .resposta.certa { border-color: var(--ok); }
 .resposta.certa .letra { background: var(--ok); border-color: var(--ok); color: var(--white); }
-.resposta.errada { border-color: var(--erro); }
-.resposta.errada .letra { background: var(--erro); border-color: var(--erro); color: var(--white); }
+.resposta.acertou {
+  border-color: var(--ok); background: rgba(61, 190, 122, .3);
+  box-shadow: 0 0 0 2px var(--ok), 0 0 calc(5 * var(--u)) rgba(61, 190, 122, .55);
+  animation: acertou .45s ease-out;
+}
+.resposta.errou {
+  border-color: var(--erro); background: rgba(229, 83, 75, .3);
+  box-shadow: 0 0 0 2px var(--erro), 0 0 calc(5 * var(--u)) rgba(229, 83, 75, .5);
+  animation: errou .4s ease-in-out;
+}
+.resposta.acertou .letra { background: var(--ok); border-color: var(--ok); color: var(--white); }
+.resposta.errou .letra { background: var(--erro); border-color: var(--erro); color: var(--white); }
+@keyframes acertou { 40% { transform: scale(1.03); } }
+@keyframes errou { 20%, 60% { transform: translateX(-1.5%); } 40%, 80% { transform: translateX(1.5%); } }
+@media (prefers-reduced-motion: reduce) { .resposta.acertou, .resposta.errou { animation: none; } }
 
 /* resultado */
 .placar { font-family: var(--fonte-titulo); font-weight: 700; color: var(--amber-500); line-height: 1; margin-bottom: calc(1.2 * var(--u)); }

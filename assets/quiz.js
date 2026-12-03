@@ -207,17 +207,16 @@
     const div = $('respostas');
     if (div.classList.contains('travada')) return;
     div.classList.add('travada');
-    botao.classList.add('escolhida');
+    botao.classList.add('escolhida', opcao.certa ? 'acertou' : 'errou');
     if (opcao.certa) rodada.acertos++;
 
-    let espera = 380;
+    let espera = 1000;
     if (cfg.mostrarResposta) {
-      espera = 1400;
+      espera = 1600;
       const q = rodada.perguntas[rodada.atual];
       Array.from(div.children).forEach((b, k) => {
         if (q.opcoes[k].certa) b.classList.add('certa');
       });
-      if (!opcao.certa) botao.classList.add('errada');
     }
     setTimeout(() => {
       if (!rodada) return;
