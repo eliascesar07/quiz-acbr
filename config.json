@@ -132,6 +132,54 @@
       ],
       "correta": 2,
       "ativa": true
+    },
+    {
+      "id": "p009",
+      "texto": "O que é a ACBr API?",
+      "alternativas": [
+        "Uma nova versão do ACBrMonitorPLUS, instalada no servidor do cliente",
+        "Um serviço REST na nuvem para emitir documentos fiscais, sem instalar nada na máquina",
+        "O instalador que compila os componentes ACBr",
+        "Um ERP pronto, com tela de faturamento"
+      ],
+      "correta": 1,
+      "ativa": true
+    },
+    {
+      "id": "p010",
+      "texto": "Além de documento fiscal, o que mais a ACBr API consulta?",
+      "alternativas": [
+        "CEP e CNPJ",
+        "Score de crédito do cliente",
+        "Tabela de frete dos Correios",
+        "Cotação do dólar para notas de exportação"
+      ],
+      "correta": 0,
+      "ativa": true
+    },
+    {
+      "id": "p011",
+      "texto": "Para usar a ACBr API, em que linguagem seu sistema precisa estar escrito?",
+      "alternativas": [
+        "Delphi ou Lazarus",
+        "Delphi, C# ou PHP",
+        "Qualquer uma que saiba fazer uma requisição HTTP",
+        "Qualquer uma, desde que o ACBrMonitor esteja rodando junto"
+      ],
+      "correta": 2,
+      "ativa": true
+    },
+    {
+      "id": "p012",
+      "texto": "Por baixo, o que está emitindo os documentos na ACBr API?",
+      "alternativas": [
+        "Uma biblioteca de terceiros licenciada",
+        "Um webservice escrito do zero em Java",
+        "Os próprios componentes ACBr, os mesmos que a comunidade usa há mais de 20 anos",
+        "Chamadas diretas à SEFAZ, sem componente nenhum"
+      ],
+      "correta": 2,
+      "ativa": true
     }
   ]
 }
