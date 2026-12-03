@@ -180,6 +180,18 @@
       ],
       "correta": 2,
       "ativa": true
+    },
+    {
+      "id": "p013",
+      "texto": "O que significa a sigla ACBr?",
+      "alternativas": [
+        "Automação Comercial Brasil",
+        "Acesso a Componentes Brasileiros",
+        "Associação de Comércio do Brasil",
+        "Automação Contábil Brasileira"
+      ],
+      "correta": 0,
+      "ativa": true
     }
   ]
 }
