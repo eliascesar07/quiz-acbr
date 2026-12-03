@@ -34,11 +34,44 @@
   function subirCampoFocado(e) {
     if (!e.target.matches('input:not([type=checkbox])')) return;
     document.body.classList.add('teclado');
-    const campo = e.target.closest('.campo') || e.target;
-    setTimeout(() => {
-      const topo = campo.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: Math.max(0, topo - window.innerHeight * 0.12), behavior: 'smooth' });
-    }, 250);
+    setTimeout(encaixarCampoAcimaDoTeclado, 300);
+  }
+
+  // Rola so o necessario para o campo ficar logo acima do teclado.
+  function encaixarCampoAcimaDoTeclado() {
+    if (!campoDeTextoFocado()) return;
+    const campo = document.activeElement.closest('.campo') || document.activeElement;
+    const visivel = window.visualViewport ? visualViewport.height : window.innerHeight * 0.5;
+    const folga = visivel * 0.06;
+    const r = campo.getBoundingClientRect();
+    let destino = null;
+    if (r.bottom + folga > visivel) destino = window.scrollY + r.bottom + folga - visivel;
+    else if (r.top < folga) destino = window.scrollY + r.top - folga;
+    // scrollTo absoluto: chamado de novo no meio da animacao, nao soma rolagem.
+    if (destino !== null) window.scrollTo({ top: Math.max(0, destino), behavior: 'smooth' });
+  }
+
+  function descerTela() {
+    if (!document.body.classList.contains('teclado')) return;
+    document.body.classList.remove('teclado');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Fechar o teclado pelo botao do Android nao tira o foco do campo: so a area visivel cresce de volta.
+  function vigiarTeclado() {
+    if (!window.visualViewport) return;
+    let maior = visualViewport.height;
+    visualViewport.addEventListener('resize', () => {
+      const h = visualViewport.height;
+      if (h > maior) maior = h;
+      if (h >= maior * 0.9) descerTela();
+      else encaixarCampoAcimaDoTeclado();
+    });
+  }
+
+  function campoDeTextoFocado() {
+    const a = document.activeElement;
+    return !!a && $('form-dados').contains(a) && a.matches('input:not([type=checkbox])');
   }
 
   function pararTimers() {
@@ -430,6 +463,11 @@
       }
     });
     $('form-dados').addEventListener('focusin', subirCampoFocado);
+    $('form-dados').addEventListener('click', subirCampoFocado);
+    $('form-dados').addEventListener('focusout', () => setTimeout(() => {
+      if (!campoDeTextoFocado()) descerTela();
+    }, 150));
+    vigiarTeclado();
     $('form-dados').addEventListener('submit', (e) => {
       e.preventDefault();
       const dados = lerFormulario();
