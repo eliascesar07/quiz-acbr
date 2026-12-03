@@ -26,7 +26,19 @@
   // ---------- telas ----------
   function mostrar(id) {
     document.querySelectorAll('.tela').forEach((t) => t.classList.toggle('ativa', t.id === id));
+    document.body.classList.remove('teclado');
     window.scrollTo(0, 0);
+  }
+
+  // Em tela cheia o Android nao rola a pagina ate o campo: o teclado cobria os ultimos campos.
+  function subirCampoFocado(e) {
+    if (!e.target.matches('input:not([type=checkbox])')) return;
+    document.body.classList.add('teclado');
+    const campo = e.target.closest('.campo') || e.target;
+    setTimeout(() => {
+      const topo = campo.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: Math.max(0, topo - window.innerHeight * 0.12), behavior: 'smooth' });
+    }, 250);
   }
 
   function pararTimers() {
@@ -417,6 +429,7 @@
         iniciarRodada();
       }
     });
+    $('form-dados').addEventListener('focusin', subirCampoFocado);
     $('form-dados').addEventListener('submit', (e) => {
       e.preventDefault();
       const dados = lerFormulario();

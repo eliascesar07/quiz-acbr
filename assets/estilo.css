@@ -54,6 +54,8 @@ button, input, select, textarea { font: inherit; }
   animation: surgir .25s ease both;
 }
 .tela.ativa { display: flex; }
+/* espaco para o teclado virtual, so enquanto um campo do formulario esta em uso */
+body.teclado .app::after { content: ''; display: block; height: 60vh; }
 .tela.centro { justify-content: center; }
 @keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
 
